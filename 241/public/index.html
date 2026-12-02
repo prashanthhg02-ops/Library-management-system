@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f4">
+    <title>Library Desk</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Library Desk home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>Library<span class="brand-light">Desk</span></span>
+      </a>
+      <span class="topbar-label">COLLECTION &amp; CIRCULATION</span>
+    </header>
+
+    <main class="page-shell">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">LIBRARY OVERVIEW</p>
+          <h1>Your library, in good order.</h1>
+          <p class="subtitle">Manage books, members, and checkouts from one quiet corner.</p>
+        </div>
+        <span class="today" id="today"></span>
+      </section>
+
+      <section class="stats-grid" aria-label="Library statistics">
+        <article class="stat-card"><span class="stat-label">BOOK TITLES</span><strong id="book-count">—</strong><span class="stat-note">in your collection</span></article>
+        <article class="stat-card"><span class="stat-label">MEMBERS</span><strong id="member-count">—</strong><span class="stat-note">registered readers</span></article>
+        <article class="stat-card"><span class="stat-label">ON LOAN</span><strong id="loan-count">—</strong><span class="stat-note">currently borrowed</span></article>
+        <article class="stat-card stat-alert"><span class="stat-label">OVERDUE</span><strong id="overdue-count">—</strong><span class="stat-note">need a gentle nudge</span></article>
+      </section>
+
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+      <section class="workspace-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">THE COLLECTION</p><h2>Books</h2></div>
+            <span class="count-pill" id="book-list-count">0 titles</span>
+          </div>
+          <form id="book-form" class="entry-form">
+            <input type="hidden" name="id">
+            <div class="form-title"><strong id="book-form-title">Add a book</strong><button class="text-button hidden" type="button" id="cancel-book-edit">Cancel edit</button></div>
+            <label>Title<input name="title" required maxlength="200" placeholder="e.g. The Remains of the Day"></label>
+            <div class="form-row">
+              <label>Author<input name="author" required maxlength="160" placeholder="Author name"></label>
+              <label>Category<input name="category" maxlength="80" placeholder="Fiction"></label>
+            </div>
+            <div class="form-row">
+              <label>ISBN <span class="optional">optional</span><input name="isbn" maxlength="32" placeholder="978-..."></label>
+              <label>Total copies<input name="totalCopies" type="number" min="1" value="1" required></label>
+            </div>
+            <button class="button button-dark" type="submit" id="book-submit">Add to collection</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>BOOK</th><th>AVAILABLE</th><th class="actions-heading">ACTIONS</th></tr></thead>
+              <tbody id="books-table"></tbody>
+            </table>
+            <p class="empty-state hidden" id="books-empty">No books yet. Add the first title above.</p>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">YOUR READERS</p><h2>Members</h2></div>
+            <span class="count-pill" id="member-list-count">0 members</span>
+          </div>
+          <form id="member-form" class="entry-form">
+            <input type="hidden" name="id">
+            <div class="form-title"><strong id="member-form-title">Add a member</strong><button class="text-button hidden" type="button" id="cancel-member-edit">Cancel edit</button></div>
+            <label>Full name<input name="name" required maxlength="120" placeholder="Reader name"></label>
+            <label>Email address<input name="email" type="email" required maxlength="254" placeholder="reader@example.com"></label>
+            <label>Phone <span class="optional">optional</span><input name="phone" type="tel" maxlength="40" placeholder="+1 555 0100"></label>
+            <button class="button button-dark" type="submit" id="member-submit">Register member</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>MEMBER</th><th>CONTACT</th><th class="actions-heading">ACTIONS</th></tr></thead>
+              <tbody id="members-table"></tbody>
+            </table>
+            <p class="empty-state hidden" id="members-empty">No members yet. Register your first reader above.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel loans-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">CIRCULATION DESK</p><h2>Loans</h2></div>
+          <span class="count-pill" id="loan-list-count">0 records</span>
+        </div>
+        <form id="loan-form" class="loan-form">
+          <label>Book<select name="bookId" required><option value="">Choose a book</option></select></label>
+          <label>Member<select name="memberId" required><option value="">Choose a member</option></select></label>
+          <label>Due date<input name="dueOn" type="date" required></label>
+          <button class="button button-accent" type="submit">Check out book <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>BOOK &amp; MEMBER</th><th>CHECKED OUT</th><th>DUE DATE</th><th>STATUS</th><th class="actions-heading">ACTION</th></tr></thead>
+            <tbody id="loans-table"></tbody>
+          </table>
+          <p class="empty-state hidden" id="loans-empty">No loans recorded yet.</p>
+        </div>
+      </section>
+
+      <footer><span>LIBRARY DESK</span><span>Thoughtful records for well-read communities.</span></footer>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
